@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <link rel ="stylesheet" href="css/GFKnow_dark.css"/>
+        <title>GFKnow : Index</title>
+    </head>
+
+    <body>
+
+    <center>
+        <img src="img/Logo_GFKnow.png" alt="Logo GFKnow" width=13% height=13%/>
+    </center>
+    <h1>Bienvenue sur
+    <a href="index.html">GFKnow</a>
+    </h1>
+    <h1>Index de GFKnow</h1>
+
+    <form class="recherche" action="recherche.html" role="search">
+        <input type="search" name="q" id="q" placeholder="Rechercher une personne, une entreprise, une date…" aria-label="Rechercher sur GFKnow"/>
+        <button>Rechercher</button>
+    </form>
+    <div id="resultats" aria-live="polite"></div>
+
+    <script src="js/index_recherche.js"></script>
+    <script>
+    /* Normalisation caractère par caractère : le texte normalisé garde
+       exactement la longueur du texte d'origine, pour pouvoir découper
+       et surligner l'extrait au bon endroit. */
+    const N1 = c => { const b = (c.normalize('NFD')[0] || ' ').toLowerCase(); return /[a-z0-9]/.test(b) ? b : ' '; };
+    const NT = s => Array.from(s, N1).join('');
+    const mots = s => NT(s).split(' ').filter(Boolean);
+    const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    const PAGES = (typeof INDEX_GFK !== 'undefined' ? INDEX_GFK : []).map(p => ({
+      ...p, nt: NT(p.texte), ntitre: NT(p.titre)
+    }));
+
+    function compter(n, m) { let k = 0, i = -1; while ((i = n.indexOf(m, i + 1)) !== -1) k++; return k; }
+
+    function extrait(p, ms) {
+      const i = Math.max(0, p.nt.indexOf(ms[0]));
+      let a = Math.max(0, i - 90), b = Math.min(p.texte.length, i + 160);
+      while (a > 0 && p.texte[a] !== ' ') a--;
+      while (b < p.texte.length && p.texte[b] !== ' ') b++;
+      /* Surligne chaque mot cherché dans l'extrait */
+      const brut = p.texte.slice(a, b), nb = p.nt.slice(a, b), marques = [];
+      for (const m of ms) { let j = -1; while ((j = nb.indexOf(m, j + 1)) !== -1) marques.push([j, j + m.length]); }
+      marques.sort((x, y) => x[0] - y[0]);
+      let html = '', k = 0;
+      for (const [d, f] of marques) { if (d < k) continue; html += esc(brut.slice(k, d)) + '<mark>' + esc(brut.slice(d, f)) + '</mark>'; k = f; }
+      html += esc(brut.slice(k));
+      return (a > 0 ? '… ' : '') + html + (b < p.texte.length ? ' …' : '');
+    }
+
+    function annuaire() {
+      const groupes = {};
+      for (const p of PAGES) { const l = (NT(p.titre).trim()[0] || '#').toUpperCase(); (groupes[l] = groupes[l] || []).push(p); }
+      return `<p class="recherche-info">${PAGES.length} pages sur GFKnow.</p>` + Object.keys(groupes).sort().map(l =>
+        `<h2>${l}</h2><ul>${groupes[l].map(p => `<li><a href="${p.url}">${esc(p.titre)}</a></li>`).join('')}</ul>`).join('');
+    }
+
+    function chercher(q) {
+      const ms = mots(q);
+      if (!ms.length) return annuaire();
+      const r = PAGES.filter(p => ms.every(m => p.nt.includes(m) || p.ntitre.includes(m)))
+        .map(p => ({ p, score: ms.reduce((s, m) => s + (p.ntitre.includes(m) ? 50 : 0) + compter(p.nt, m), 0) }))
+        .sort((x, y) => y.score - x.score);
+      if (!r.length) return `<p class="recherche-info">Aucune page ne contient « ${esc(q)} ». Essayez un autre mot.</p>`;
+      return `<p class="recherche-info">${r.length} page(s) pour « ${esc(q)} »</p>`
+        + r.map(({ p }) => `<div class="resultat"><a href="${p.url}">${esc(p.titre)}</a><p>${extrait(p, ms)}</p></div>`).join('');
+    }
+
+    const q = new URLSearchParams(location.search).get('q') || '';
+    document.getElementById('q').value = q;
+    document.getElementById('resultats').innerHTML = chercher(q);
+    </script>
+    </body>
+
+    <foot>
+        <br/>
+        <div class = "pub">
+            <br/>
+        </div>
+            <center>
+                <a href="rubychop.html">
+                    <img src="img/pub_RubyChop.png" alt="Pub RubyChop" width=55% height=55%/>
+                </a>
+            </center>
+        <div class = "pub">
+            <br/>
+        </div>
+    </foot>
+</html>

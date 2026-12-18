@@ -9,6 +9,7 @@ Site web d'un univers fictif : une encyclopédie en ligne (entreprises, personna
 - **Encyclopédie** : plus de 30 pages reliées entre elles (entreprises, personnalités, publicités fictives), avec une chronologie qui court jusqu'en 2045.
 - **Forum RubyChop** : articles publics, et articles cachés qui se débloquent avec des mots-clés (accents et majuscules ignorés).
 - **Jeu d'enquête** : le visiteur reconstitue l'histoire en suivant les liens et les indices.
+- **Recherche dans l'encyclopédie** : `recherche.html` cherche dans toutes les pages GFKnow (hors forum) et liste toutes les pages de A à Z. Son index, `js/index_recherche.js`, est généré par un outil à relancer après chaque modification de page.
 - **Thème sombre** et polices intégrées.
 
 ## Technos
