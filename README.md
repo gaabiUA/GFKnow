@@ -14,7 +14,8 @@ Site web d'un univers fictif : une encyclopédie en ligne (entreprises, personna
 ## Technos
 
 - HTML, CSS, JavaScript (sans framework)
-- Les articles du forum sont dans `articles.js` : c'est le seul fichier à modifier pour en ajouter.
+- Articles publics du forum : `articles.js`.
+- Articles cachés et page NorWédi : chiffrés (AES-GCM, clé dérivée du mot-clé par PBKDF2) dans `articles_caches.js` et `norwedi.html`, déchiffrés dans le navigateur par `js/coffre.js` seulement quand on tape le bon mot-clé. Leurs sources en clair ne sont pas dans ce dépôt : elles sont chiffrées avec un petit outil (page HTML ou script Node.js).
 
 ## Voir le site
 

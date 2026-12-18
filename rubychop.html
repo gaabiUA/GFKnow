@@ -21,31 +21,37 @@ h2{font-size:1.2rem;margin:.6em 0}
 <main><form id="f" role="search"><input type="search" id="q" placeholder="Rechercher un sujet, un mot, un pseudo…" aria-label="Rechercher"/><button>Chercher</button></form>
 <div id="out"></div></main>
 <script src="articles.js"></script>
+<script src="articles_caches.js"></script>
+<script src="js/coffre.js"></script>
 <script>
-const N=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const N=Coffre.N;
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-const A=ARTICLES.map((a,i)=>({...a,id:i+'-'+N(a.titre).replace(/ /g,'-').slice(0,40),
+const prep=(a,cache)=>({...a,cache,id:(cache?'c-':'p-')+N(a.titre).replace(/ /g,'-').slice(0,40),
  html:(/</.test(a.texte)?a.texte:a.texte.trim().split(/\n\s*\n/).map(p=>'<p>'+esc(p).replace(/\n/g,'<br/>')+'</p>').join('')).replace(/(<p>|<br\/>)\s*([A-Za-zÀ-ÿ0-9_-]+)\s*:/g,'$1<span class="pseudo">$2</span> :'),
- plain:N(a.titre+' '+a.auteur+' '+a.texte.replace(/<[^>]+>/g,' '))}));
+ plain:N(a.titre+' '+a.auteur+' '+a.texte.replace(/<[^>]+>/g,' '))});
 const out=document.getElementById('out'),q=document.getElementById('q');
-let U=[];try{U=JSON.parse(sessionStorage.rc||'[]')}catch(e){}
-const save=()=>{try{sessionStorage.rc=JSON.stringify(U)}catch(e){}};
 const dt=a=>{const m=(a.date||'').match(/(\d+)\/(\d+)\/(\d+)/);return m?(+m[3])*10000+(+m[2])*100+(+m[1]):0};
-const pub=A.filter(a=>!a.cache).sort((x,y)=>dt(y)-dt(x));
+const pub=ARTICLES.map(a=>prep(a,false)).sort((x,y)=>dt(y)-dt(x));
+/* Articles cachés déjà ouverts pendant cette visite : on garde les MOTS-CLÉS, jamais le texte. */
+let K=[];try{K=JSON.parse(sessionStorage.rck||'[]')}catch(e){}
+const save=()=>{try{sessionStorage.rck=JSON.stringify(K)}catch(e){}};
+const H={};
+async function ouvrir(mot){const l=(await Coffre.ouvrir(mot,typeof COFFRE!=='undefined'?COFFRE:null)).map(a=>prep(a,true));l.forEach(a=>H[a.id]=a);return l}
 const tag=a=>a.cache?'<span class="tag">fil caché</span>':'';
 const item=a=>`<div class="it${a.cache?' hid':''}"><a href="#${a.id}">${esc(a.titre)}</a>${tag(a)}<div class="m">par <span class="pseudo">${esc(a.auteur)}</span> · ${esc(a.date||'')}</div></div>`;
 function home(){out.innerHTML=`<h2>Discussions récentes</h2><div class="box">${pub.map(item).join('')||'<p>Aucun article pour le moment.</p>'}</div>`}
-function search(s){const n=N(s);if(!n)return home();
+async function search(s){const n=N(s);if(!n)return home();
  /* publics : l'expression COMPLÈTE doit apparaître telle quelle dans le titre, le texte ou l'auteur */
  const r=pub.filter(a=>a.plain.includes(n));
- /* cachés : toute la barre doit être EXACTEMENT un des motsCles */
- const hid=A.filter(a=>a.cache&&(a.motsCles||[]).some(k=>N(k)&&N(k)===n));
- hid.forEach(a=>{if(!U.includes(a.id))U.push(a.id)});save();
+ /* cachés : toute la barre doit être EXACTEMENT un mot-clé (sinon le déchiffrement échoue) */
+ const hid=await ouvrir(n);
+ if(hid.length&&!K.includes(n)){K.push(n);save()}
  const l=[...hid,...r].sort((x,y)=>dt(y)-dt(x));
  out.innerHTML=`<h2>${l.length} résultat(s) pour « ${esc(s)} »</h2><div class="box">${l.map(item).join('')||'<p>Aucun résultat. Essayez une autre expression.</p>'}</div>`}
-function show(id){const a=A.find(x=>x.id==id);if(!a||(a.cache&&!U.includes(id)))return home();
+function show(id){const a=pub.find(x=>x.id==id)||H[id];if(!a)return home();
  out.innerHTML=`<p><a href="#" onclick="history.back();return false">← Retour</a></p><div class="box${a.cache?' hid':''}"><h2>${esc(a.titre)}${tag(a)}</h2><div class="m">par <span class="pseudo">${esc(a.auteur)}</span> · ${esc(a.date||'')}</div>${a.html}</div>`}
 function route(){const h=decodeURIComponent(location.hash.slice(1));if(h)show(h);else if(!q.value)home()}
 document.getElementById('f').onsubmit=e=>{e.preventDefault();history.replaceState(null,'',location.pathname);search(q.value)};
-addEventListener('hashchange',route);route();
+addEventListener('hashchange',route);
+Promise.all(K.map(ouvrir)).catch(()=>{}).then(route);
 </script></body></html>

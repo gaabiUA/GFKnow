@@ -1,15 +1,15 @@
 /* ==========================================================
-   ARTICLES DE RUBYCHOP : c'est le seul fichier à modifier.
+   ARTICLES PUBLICS DE RUBYCHOP
 
-   cache: false  -> article PUBLIC
-   cache: true   -> article CACHÉ (n'apparaît QUE si la recherche
-                    contient un des motsCles ; accents/majuscules ignorés)
-   texte         -> entre accents graves. Ligne vide = nouveau paragraphe.
-                    Dès qu'il y a une balise < >, c'est du HTML (<p> à la main).
+   Ce fichier ne contient QUE les articles publics (cache: false).
+   Les articles cachés ne sont plus ici : ils sont écrits en clair
+   dans ../sources/articles_caches_source.js (hors du dépôt), puis
+   chiffrés dans articles_caches.js avec l'outil ../outils/chiffrer.
+
+   texte -> entre accents graves. Ligne vide = nouveau paragraphe.
+            Dès qu'il y a une balise < >, c'est du HTML (<p> à la main).
    ========================================================== */
 const ARTICLES = [
-
-/* ---------- PUBLICS ---------- */
 
 {
   titre: "Qui se souvient du Drame du Point-Virgule ? (bientôt vingt ans)",
@@ -99,53 +99,6 @@ const ARTICLES = [
 <p>Veilleur_de_Nuit : Peut-être. En tout cas ils n'ont pas l'air d'aller chercher des coques.</p>`
 },
 
-/* ---------- CACHÉS ---------- */
-
-{
-  titre: "Compilation terminée",
-  auteur: "Bastie",
-  date: "12/11/2043",
-  cache: true,
-  motsCles: ["écran vide"],
-  texte: `<p>Bastie : Senior, tu as mis du temps. La chaise est gardée.</p>
-
-<p>Ici personne ne passe par hasard. Si tu lis ceci, c'est que tu n'as pas perdu l'habitude de chercher là où il n'y a rien à voir.</p>
-
-<p>J'ai fini de compiler. J'ai relu les virements trois fois, dans tous les sens, et chaque fois ça donne le même chemin. Le Bouc a acheté le silence de ceux qui t'ont condamné, tu le sais ; moi je sais combien, et d'où venait l'argent. Je ne mettrai ni noms ni montants ici. Je ne fais confiance à aucun forum, y compris celui-ci, y compris quand je le tiens.</p>
-
-<p>Nesba t'attend côté bassin. Il ouvrira un fil pour nous, que seuls ceux qui connaissent le mot trouveront : <strong>marée basse</strong>.</p>`
-},
-
-{
-  titre: "Marée basse",
-  auteur: "Nesba",
-  date: "15/01/2044",
-  cache: true,
-  motsCles: ["marée basse"],
-  texte: `<p>Nesba : Pour ceux qui connaissent le mot : bienvenue. On se retrouve le lundi, après la fermeture, sous le tunnel des requins. Café, rien d'autre. On n'écrit ici que ce que le bassin peut entendre.</p>
-
-<p>Jabou : Je viens. Je n'ai pas arrêté de chercher depuis le 18 mai. Il y a des choses qu'un appareil retrouvé ne dit pas, et que je ne dirai que de vive voix.</p>
-
-<p>Alevar : Je viens de Genève dès que mon patron me lâche. Bastie a fini de compiler : ce qu'il a trouvé nous donne le fond de l'histoire.</p>
-
-<p>Nesba : Le <strong>bouc</strong> ne se doute de rien. Gardons-lui cette ignorance le plus longtemps possible.</p>
-
-<p>Alevar : Je m'en occupe. Quand ce sera prêt, j'aurais terminé mon projet de restaurant.</p>`
-},
-
-{
-  titre: "Comment préparer du Bouc",
-  auteur: "Alevar",
-  date: "24/07/2045",
-  cache: true,
-  motsCles: ["bouc"],
-  texte: `<p>Alevar : Le dossier est prêt, je l'héberge sur une ip privée, ici : <a href="norwedi.html">NorWédi</a>. Lisez, puis évitez de parler du plan sur RubyChop. Mais continuez à y passer comme d'habitude, un utilisateur qui se tait, ça se remarque.</p>
-
-<p>Jabou : Comme prévu tout s'ouvre pendant la <strong>cérémonie</strong>, dont on avait déjà parlé ?</p>
-
-<p>Alevar : Oui c'est ça...</p>`
-},
-
 {
   titre: "Les Glidewheels ont vraiment hyper-explosé ?",
   auteur: "MetaCar227",
@@ -207,25 +160,6 @@ const ARTICLES = [
 },
 
 {
-  titre: "Après la cérémonie",
-  auteur: "Jabou",
-  date: "23/07/2045",
-  cache: true,
-  motsCles: ["cérémonie"],
-  texte: `<p>Jabou : Ce que j'ai ramené de l'Ohio et ce que j'ai lu dans la <strong>lettre de Jaune</strong> recoupent exactement les relevés de Bastie. Le <strong>bouc</strong> a tiré sur trop de ficelles à la fois.</p>
-
-<p>Nesba : Alors on s'en tient au calendrier de fin juillet. Tout se jouera après la cérémonie. Ni plus tôt, ni plus tard.</p>
-
-<p>Alevar : Les rôles sont distribués, nos deux invités sont en place.</p>
-
-<p>Bastie : Les preuves sont prêtes. Chacun à sa place autour de la table : on ne revient plus en arrière.</p>
-
-<p>Nesba : Et pour la suite, tu es sûr de ton homme ?</p>
-
-<p>Alevar : Pas tant que ça. Il profite surtout des occasions. Son temps arrivera bien aussi, un jour.</p>`
-},
-
-{
   titre: "Un ancien de l'automobile cherche une activité calme",
   auteur: "Alevar",
   date: "12/03/2039",
@@ -271,46 +205,6 @@ const ARTICLES = [
 <p>Finibule_Fan_4 : Donc si je filme ma mallette, elle est certifiée, mais personne sait ce qu'il y a dedans ? Alors je mets quoi dedans ?</p>
 
 <p>Dyh : Ce que tu veux, Finibule_Fan_4. Mais pour le <a href="conseildelaverite.html">CV</a> ce sera authentique, jamais vrai.</p>`
-},
-
-{
-  titre: "La lettre de Jaune",
-  auteur: "Jabou",
-  date: "22/05/2044",
-  cache: true,
-  motsCles: ["lettre de Jaune"],
-  texte: `<p>Jabou : Vous m'aviez demandé ce que j'avais trouvé à bord. Ici, je peux le dire : une lettre, de la main de Jaune, dans la pochette de l'appareil. Je n'en recopie que quelques lignes.</p>
-
-<p>« <a href="gabinchaudilier.html">Gabin</a> m'a reçu hier. Il sait que je creuse l'accident de <a href="jesephortonmarbigel.html">Jeseph</a>, je sait pour la mallette. Il ne m'a pas menacé. Il m'a parlé de nos avions, de nos équipes, de nos familles, calmement, et il a répété plusieurs fois le mot <strong>tout</strong>. »</p>
-
-<p>« Il m'a donné une adresse dans l'Ohio. Quelqu'un doit me retrouver quelques heures après l'atterrissage, un certain Akerbon. <a href="gabinchaudilier.html">Gabin</a> dit que c'est quelqu'un de raisonnable. »</p>
-
-<p>« Si tu lis ceci, vieux, c'est que je ne suis pas revenu raisonnable. »</p>
-
-<p>AXL : Un nom isolé dans une lettre. Akerbon. Aucune trace nulle part, sauf un trophée jamais réclamé en 2030. Soit c'est un faux nom, soit c'est quelqu'un de très bien caché. Dans les deux cas, ce n'est pas « quelqu'un de raisonnable », c'est un intermédiaire. Le <strong>bouc</strong> n'a pas besoin de se salir les mains : il paie quelqu'un pour que quelqu'un d'autre le fasse.</p>
-
-<p>TIM : je pense pas que ce soit aussi simple... « raisonnable » ca peut vouloir dire que Akerbon est juste quelqu'un de normal, qui negocie. Peut etre que Jaune devait juste signer un accord et que c'est apres que ca a mal tourne. Je dis ca pour qu'on s'emballe pas.</p>
-
-<p>AXL : Non. Tu lis la lettre de travers, TIM. Un homme « raisonnable » qui attend à l'atterrissage, dans l'Ohio, avec une adresse fournie par <a href="gabinchaudilier.html">Gabin</a>, ce n'est pas un notaire.</p>
-
-<p>Jabou : Je ne tranche pas. Mais voici ce que je sais : j'ai fait le tour des petites routes autour de Columbus ces deux dernières semaines. Personne n'a entendu ce nom. Personne. Et un nom que personne ne connaît, c'est exactement le genre de nom qu'on garde pour qu'il ne sorte pas.</p>
-
-<p>TIM : Alors faut peut etre attendre que le nom sorte de lui meme. Un jour ou l'autre il apparaitra quelque part.</p>
-
-<p>AXL : Il apparaîtra quand il aura fini ce qu'il avait à faire. Pas avant. Et ce jour-là, il sera trop tard pour en discuter.</p>`
-},
-
-{
-  titre: "L'homme le plus puissant du monde",
-  auteur: "Gabzigabz",
-  date: "20/05/2042",
-  cache: true,
-  motsCles: ["tout"],
-  texte: `<p>Gabzigabz : <a href="gabinchaudilier.html">Gabin Chaudilier</a> est vraiment un homme fort, j'ai entendu dire qu'il savait tout, tout le temps.</p>
-
-<p>Gabzigabz : Il me fait parfois peur, il a entendu dire qu'il était pas assez généreux sur Rubychop, sur un fil perdu, et il a directement donné de l'argent à une association</p>
-
-<p>Gabzigabz : Vraiment un homme en or, mais je pense que si des personnes en ont après lui... Il devrait faire attention à eux, il sait se défendre...</p>`
 },
 
 {
@@ -837,54 +731,6 @@ AXL : Je connais sont projet de plus prêt on discute beaucoup sur le site, je s
 <p>BTienouks_DEV : Oui je ne veux rien avoir à faire avec <a href="gabinchaudilier.html">Gabin</a> à partir d'aujourd'hui.</p>
 
 <p>Pixel_Mamie : Si ça peut te consoler, tu n'es pas en tord BTienouks_DEV, ton point virgule avait bien raison d'être...</p>
-`
-},
-
-{
-  titre: "Note de Conception enfin prêtes",
-  auteur: "GChaudilier_DEV",
-  date: "11/08/2024",
-  cache: true,
-  motsCles: ["mise au point"],
-  texte: `<p>GChaudilier_DEV : Bon les notes de conception sont terminées, on va pouvoir passer au dev sous peu, je suis content de nous</p>
-
-<p>BTienouks_DEV : Tu feras attention, il te manque un point-virgule, ligne 8.</p>
-
-<p>GChaudilier_DEV : C'est un détail, on verra à la relecture finale.</p>
-
-<p style="text-align:center;opacity:.6"><em>— 9/08/2024 —</em></p>
-
-<p>GChaudilier_DEV : Gars, on en a déjà parlé hier... Je te dis que ce n'est pas utile, je sais que tu n'as qu'un seul truc à faire sur le projet c'est l'orthographe mais les notes de conception compte pas...</p>
-
-<p>BTienouks_DEV : Je ne fais pas que ça... Je suis aussi une tête pensante de ce projet, autant que toi. Sans moi, tu aurais laissé passer bon nombre des vannes de merde d'<a href="erwandeschamps.html">Erwan</a> !</p>
-
-<p>EDeschamps_DEV : Pas sympa la balle perdue...</p>
-
-<p>GChaudilier_DEV : <a href="erwandeschamps.html">Erwan</a> c'est pas le moment...</p>
-
-<p>GChaudilier_DEV : Et je te ferais dire que tu n'as rien offert à ce projet, je porte tout à bout de bras, tu serais pas là que ça serait pareil !</p>
-
-<p style="text-align:center;opacity:.6"><em>— 10/08/2024 —</em></p>
-
-<p>EDeschamps_DEV : Pour détendre l'atmosphère, j'ai une idée : une jauge de faim payante. Le joueur a faim, il paie pour manger. C'est génial non ?</p>
-
-<p>GChaudilier_DEV : Non. On ne fera pas payer la faim aux joueurs, c'est mort.</p>
-
-<p>EDeschamps_DEV : Dommage... <a href="basiletienouks.html">Basile</a>, en attendant, chaque point-virgule corrigé sera facturé 0,99 €. Prix de lancement.</p>
-
-<p>BTienouks_DEV : Très drôle, <a href="erwandeschamps.html">Erwan</a>. Ligne 8, toujours : il y manque un point-virgule, et ce n'est pas négociable.</p>
-
-<p>GChaudilier_DEV : <a href="basiletienouks.html">Basile</a>, lâche l'affaire, tu vas finir par me rendre dingue.</p>
-
-<p style="text-align:center;opacity:.6"><em>— 11/08/2024 —</em></p>
-
-<p>BTienouks_DEV : Ligne 8. Sans ce point-virgule, la règle de Lucidité devient ambiguë, et tu le sais très bien.</p>
-
-<p>GChaudilier_DEV : Personne ne lira cette ligne comme ça, c'est du détail pour du détail.</p>
-
-<p>BTienouks_DEV : Eh bien, tu sais quoi ? Je me casse, j'arrête, et j'annonce mon départ en public.</p>
-
-<p>GChaudilier_DEV : C'est ça casse toi ! <a href="erwandeschamps.html">Erwan</a> est bien meilleur co-dev que toi de tt manière, et il parle mieux français...</p>
 `
 },
 
