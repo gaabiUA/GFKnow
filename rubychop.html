@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>RubyChop</title><style>
+:root{--bg:#dde3ea;--pan:#fff;--ink:#222;--mut:#5a6572;--rub:#9b111e;--lnk:#9b111e;--bd:#b8c2cd;--hid:#6b3fa0;--hidbg:rgba(107,63,160,.08);--hidtx:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#1d2229;--pan:#2a313a;--ink:#e4e8ec;--mut:#9aa6b3;--lnk:#ff7b88;--bd:#46515e;--hid:#c9a8ff;--hidbg:rgba(201,168,255,.10);--hidtx:#1d2229}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Verdana,Tahoma,sans-serif}
+a{color:var(--lnk)}header{background:var(--rub);color:#fff;padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:1.6rem;font-family:Georgia,serif}header h1 a{color:#fff;text-decoration:none}
+main{max-width:820px;margin:0 auto;padding:16px}
+form{display:flex;gap:8px;margin:0 0 16px}input[type=search]{flex:1;padding:9px;border:1px solid var(--bd);background:var(--pan);color:var(--ink);font:inherit}
+button{padding:9px 16px;background:var(--rub);color:#fff;border:1px solid var(--bd);font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #f5b400;outline-offset:1px}
+.box{background:var(--pan);border:1px solid var(--bd);padding:4px 14px;margin-bottom:16px}
+.it{padding:10px 0;border-bottom:1px solid var(--bd)}.it:last-child{border:0}.it a{font-weight:bold}
+.m{color:var(--mut);font-size:.8rem}.pseudo{color:#c01828;font-weight:bold}@media(prefers-color-scheme:dark){.pseudo{color:#ff5c6c}}.c{font-family:"Courier New",monospace;letter-spacing:.08em;font-size:1.1rem;word-break:break-word}
+h2{font-size:1.2rem;margin:.6em 0}
+.it.hid{border-left:4px solid var(--hid);padding-left:10px;background:var(--hidbg)}.it.hid>a,.box.hid h2{color:var(--hid)}
+.box.hid{border-left:4px solid var(--hid);background-image:linear-gradient(var(--hidbg),var(--hidbg))}
+.tag{display:inline-block;margin-left:8px;padding:0 7px;border-radius:3px;background:var(--hid);color:var(--hidtx);font-size:.7rem;font-weight:bold;vertical-align:middle;letter-spacing:.03em}
+</style></head><body><header><h1><a href="rubychop.html">◆ RubyChop</a></h1>
+<p style="margin:0 0 0 auto"><a href="index.html" style="color:#fff">Retour à GFKnow</a></p></header>
+<main><form id="f" role="search"><input type="search" id="q" placeholder="Rechercher un sujet, un mot, un pseudo…" aria-label="Rechercher"/><button>Chercher</button></form>
+<div id="out"></div></main>
+<script src="articles.js"></script>
+<script>
+const N=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const A=ARTICLES.map((a,i)=>({...a,id:i+'-'+N(a.titre).replace(/ /g,'-').slice(0,40),
+ html:(/</.test(a.texte)?a.texte:a.texte.trim().split(/\n\s*\n/).map(p=>'<p>'+esc(p).replace(/\n/g,'<br/>')+'</p>').join('')).replace(/(<p>|<br\/>)\s*([A-Za-zÀ-ÿ0-9_-]+)\s*:/g,'$1<span class="pseudo">$2</span> :'),
+ plain:N(a.titre+' '+a.auteur+' '+a.texte.replace(/<[^>]+>/g,' '))}));
+const out=document.getElementById('out'),q=document.getElementById('q');
+let U=[];try{U=JSON.parse(sessionStorage.rc||'[]')}catch(e){}
+const save=()=>{try{sessionStorage.rc=JSON.stringify(U)}catch(e){}};
+const dt=a=>{const m=(a.date||'').match(/(\d+)\/(\d+)\/(\d+)/);return m?(+m[3])*10000+(+m[2])*100+(+m[1]):0};
+const pub=A.filter(a=>!a.cache).sort((x,y)=>dt(y)-dt(x));
+const tag=a=>a.cache?'<span class="tag">fil caché</span>':'';
+const item=a=>`<div class="it${a.cache?' hid':''}"><a href="#${a.id}">${esc(a.titre)}</a>${tag(a)}<div class="m">par <span class="pseudo">${esc(a.auteur)}</span> · ${esc(a.date||'')}</div></div>`;
+function home(){out.innerHTML=`<h2>Discussions récentes</h2><div class="box">${pub.map(item).join('')||'<p>Aucun article pour le moment.</p>'}</div>`}
+function search(s){const n=N(s);if(!n)return home();
+ /* publics : l'expression COMPLÈTE doit apparaître telle quelle dans le titre, le texte ou l'auteur */
+ const r=pub.filter(a=>a.plain.includes(n));
+ /* cachés : toute la barre doit être EXACTEMENT un des motsCles */
+ const hid=A.filter(a=>a.cache&&(a.motsCles||[]).some(k=>N(k)&&N(k)===n));
+ hid.forEach(a=>{if(!U.includes(a.id))U.push(a.id)});save();
+ const l=[...hid,...r].sort((x,y)=>dt(y)-dt(x));
+ out.innerHTML=`<h2>${l.length} résultat(s) pour « ${esc(s)} »</h2><div class="box">${l.map(item).join('')||'<p>Aucun résultat. Essayez une autre expression.</p>'}</div>`}
+function show(id){const a=A.find(x=>x.id==id);if(!a||(a.cache&&!U.includes(id)))return home();
+ out.innerHTML=`<p><a href="#" onclick="history.back();return false">← Retour</a></p><div class="box${a.cache?' hid':''}"><h2>${esc(a.titre)}${tag(a)}</h2><div class="m">par <span class="pseudo">${esc(a.auteur)}</span> · ${esc(a.date||'')}</div>${a.html}</div>`}
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(h)show(h);else if(!q.value)home()}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();history.replaceState(null,'',location.pathname);search(q.value)};
+addEventListener('hashchange',route);route();
+</script></body></html>

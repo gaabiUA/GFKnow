@@ -1,0 +1,421 @@
+/* ==========================================================
+   GFKnow : feuille de style principale (thème sombre)
+   Graphite + rouge du logo + gris argent (niveau « Argent »
+   du Conseil de la Vérité). Polices hébergées dans css/fonts.
+   ========================================================== */
+
+@font-face {
+	font-family: "Archivo GFK";
+	src: url("fonts/archivo.woff2") format("woff2");
+	font-weight: 100 900;
+	font-stretch: 62% 125%;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Source Serif GFK";
+	src: url("fonts/source-serif.woff2") format("woff2");
+	font-weight: 200 900;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Source Serif GFK";
+	src: url("fonts/source-serif-italic.woff2") format("woff2");
+	font-weight: 200 900;
+	font-style: italic;
+	font-display: swap;
+}
+
+:root {
+	--fond: #121418;        /* graphite */
+	--panneau: #1b1e24;     /* encarts, tableaux */
+	--panneau-2: #23272f;   /* en-têtes de tableau */
+	--trait: #333843;       /* filets */
+	--texte: #cdd1d8;       /* argent clair */
+	--texte-doux: #8e95a1;  /* légendes */
+	--titre: #f2f3f5;
+	--accent: #ff4b4b;      /* rouge du logo, éclairci pour la lecture */
+	--accent-fort: #e3262b;
+	--accent-fond: rgba(255, 75, 75, .12);
+
+	--titres: "Archivo GFK", "Archivo", "Arial Narrow", system-ui, sans-serif;
+	--lecture: "Source Serif GFK", "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+	background: var(--fond);
+	font-family: var(--lecture);
+	font-size: 100%;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	max-width: 46rem;
+	margin: 0 auto;
+	padding: 2rem 1.25rem 5rem;
+	color: var(--texte);
+	background: var(--fond);
+	font-size: 1.0625rem;
+	line-height: 1.7;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--accent-fort); color: #fff; }
+
+/* ---------- En-tête : logo + « Bienvenue sur GFKnow » ---------- */
+
+body > center:first-of-type {
+	display: block;
+	text-align: left;
+	margin-bottom: .25rem;
+}
+body > center:first-of-type img {
+	display: block;
+	width: 76px;
+	height: auto;
+	filter: drop-shadow(0 4px 14px rgba(255, 40, 40, .28));
+}
+
+/* « Bienvenue sur GFKnow » : petite ligne de signature */
+body > center:first-of-type + h1 {
+	margin: .5rem 0 0;
+	padding: 0 0 1rem;
+	border-bottom: 1px solid var(--trait);
+	font: 600 1rem/1.3 var(--titres);
+	font-stretch: 100%;
+	letter-spacing: .01em;
+	color: var(--texte-doux);
+	text-align: left;
+}
+body > center:first-of-type + h1::before { display: none; }
+
+/* Titre de la page (l'h1 qui suit la signature) */
+body > center:first-of-type + h1 + h1 {
+	margin: 2.25rem 0 1.25rem;
+	padding: 0;
+	border: 0;
+	font: 800 clamp(2.6rem, 9vw, 4.4rem)/.98 var(--titres);
+	font-stretch: 72%;
+	letter-spacing: -.01em;
+	color: var(--titre);
+	text-wrap: balance;
+}
+body > center:first-of-type + h1 + h1 a { color: inherit; }
+
+/* ---------- Titres ---------- */
+
+h1, h2 {
+	font-family: var(--titres);
+	color: var(--titre);
+	text-align: left;
+	background: none;
+}
+
+/* Titres de section */
+h1 {
+	position: relative;
+	margin: 3.5rem 0 1.25rem;
+	padding-top: 1.1rem;
+	border-top: 1px solid var(--trait);
+	font-size: clamp(1.6rem, 4.5vw, 2.1rem);
+	font-weight: 750;
+	font-stretch: 78%;
+	line-height: 1.1;
+	text-wrap: balance;
+}
+h1::before {
+	content: "";
+	position: absolute;
+	top: -2px;
+	left: 0;
+	width: 3rem;
+	height: 3px;
+	background: var(--accent);
+}
+
+/* Sous-titres */
+h2 {
+	margin: 2rem 0 .5rem;
+	font-size: 1.3rem;
+	font-weight: 650;
+	font-stretch: 90%;
+	line-height: 1.25;
+	text-wrap: balance;
+}
+h1 + h2 { margin-top: 0; }
+
+/* « Généralités : » juste au-dessus de la fiche */
+h2:has(+ h2) { margin-bottom: .6rem; }
+
+/* ---------- Fiche d'identité (le h2 qui suit un h2, ou qui suit un portrait) ---------- */
+
+h2 + h2,
+div[style*="float"] ~ h2 {
+	display: flow-root;
+	margin: 0 0 1rem;
+	padding: 1rem 1.25rem;
+	background: var(--panneau);
+	border: 1px solid var(--trait);
+	border-left: 3px solid var(--accent);
+	border-radius: 4px 10px 10px 4px;
+	font: 400 1rem/1.9 var(--lecture);
+	color: var(--texte);
+	text-wrap: pretty;
+}
+/* le premier h2 d'une fiche à portrait contient « Généralités: » en tête de bloc */
+div[style*="float"] ~ h2 { margin-top: .25rem; }
+
+/* Quand la fiche a deux h2 (« Généralités : » puis la fiche), le premier reste un titre */
+div[style*="float"] ~ h2:has(+ h2) {
+	margin: .25rem 0 .6rem;
+	padding: 0;
+	background: none;
+	border: 0;
+	border-radius: 0;
+	font: 650 1.3rem/1.25 var(--titres);
+	font-stretch: 90%;
+	color: var(--titre);
+}
+
+/* ---------- Portraits et jaquettes ---------- */
+
+div[style*="float"] {
+	margin: .25rem 1.5rem 1rem 0;
+}
+div[style*="float"] img {
+	display: block;
+	width: 190px;
+	max-width: 42vw;
+	height: auto;
+	/* les PNG ont un liseré blanc de 22 px : on le rogne pour garder le cadre gris */
+	clip-path: inset(2% 8.2% 8.8% 8.2% round 14px);
+	margin: -2% -8.2% -8.8% -8.2%;
+}
+br[clear] { display: none; }
+
+/* ---------- Texte ---------- */
+
+p {
+	margin: 0 0 1.1rem;
+	font-size: 1.0625rem;
+	color: var(--texte);
+	text-wrap: pretty;
+}
+
+ul, ol { padding-left: 1.4rem; margin: 0 0 1.25rem; }
+li {
+	margin: .35rem 0;
+	font-size: 1.0625rem;
+	color: var(--texte);
+}
+li::marker { color: var(--accent); }
+
+/* Top 3 de l'accueil : un classement, pas une simple liste */
+h2 + ul {
+	list-style: none;
+	padding: 0;
+	border: 1px solid var(--trait);
+	border-radius: 10px;
+	background: var(--panneau);
+	overflow: hidden;
+}
+h2 + ul li {
+	margin: 0;
+	padding: .75rem 1.1rem;
+	font-family: var(--titres);
+	font-weight: 500;
+	font-stretch: 95%;
+	font-size: 1.05rem;
+	color: var(--texte);
+}
+h2 + ul li + li { border-top: 1px solid var(--trait); }
+
+/* ---------- Liens ---------- */
+
+a {
+	color: var(--accent);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-decoration-color: rgba(255, 75, 75, .45);
+	text-underline-offset: .2em;
+	transition: color .15s, text-decoration-color .15s, background-color .15s;
+}
+a:hover {
+	color: #fff;
+	text-decoration-color: var(--accent);
+	background: var(--accent-fort);
+}
+a:focus-visible {
+	outline: 2px solid var(--titre);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+h1 a, h2 a { text-underline-offset: .15em; }
+
+/* ---------- Citations ---------- */
+
+.citation {
+	text-align: left;
+	margin: 1.4rem 0 1.6rem;
+	padding: .2rem 0 .2rem 1.25rem;
+	border-left: 3px solid var(--texte-doux);
+	font-size: 1.2rem;
+	font-style: italic;
+	line-height: 1.55;
+	color: var(--titre);
+	text-wrap: pretty;
+}
+.citation a { font-style: normal; font-size: 1rem; }
+
+/* ---------- Actualité du jour (accueil) ---------- */
+
+.actualité {
+	margin: .75rem 0 1rem;
+	padding: 1.25rem 1.4rem .4rem;
+	background: var(--panneau);
+	border: 1px solid var(--trait);
+	border-top: 3px solid var(--accent);
+	border-radius: 0 0 10px 10px;
+}
+.actualité p { color: var(--texte); }
+.actualité .citation { margin-bottom: 1.2rem; }
+
+/* ---------- Tableaux ---------- */
+
+center:has(> table) { text-align: left; }
+center > h2 { text-align: left; }
+
+table {
+	width: 100%;
+	margin: .5rem 0 1.5rem;
+	border-collapse: separate;
+	border-spacing: 0;
+	border: 1px solid var(--trait);
+	border-radius: 10px;
+	overflow: hidden;
+	background: var(--panneau);
+	font-family: var(--titres);
+	font-stretch: 95%;
+	font-size: 1rem;
+	line-height: 1.4;
+}
+caption {
+	caption-side: bottom;
+	padding: .75rem 0 0;
+	font: italic 400 .9rem/1.4 var(--lecture);
+	color: var(--texte-doux);
+}
+thead, tfoot { background: var(--panneau-2); }
+
+th, td {
+	padding: .7rem 1rem;
+	border: 0;
+	border-top: 1px solid var(--trait);
+	font-size: 1rem;
+	text-align: left;
+	background: none;
+}
+thead th {
+	border-top: 0;
+	font-size: .95rem;
+	font-weight: 700;
+	color: var(--titre);
+	background: var(--panneau-2);
+}
+tbody th {
+	font-weight: 650;
+	color: var(--titre);
+}
+td {
+	font-weight: 500;
+	color: var(--texte);
+	font-variant-numeric: tabular-nums;
+}
+tbody tr:nth-child(even) { background: rgba(255, 255, 255, .025); }
+tbody tr:hover { background: var(--accent-fond); }
+/* dernières colonnes de chiffres : alignées à droite */
+td:last-child { text-align: right; }
+thead th:last-child:not(:first-child) { text-align: right; }
+tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+
+/* ---------- Logos / identité visuelle ---------- */
+
+.ebody {
+	width: 160px;
+	margin: 0 auto;
+	padding: 14px;
+	background: var(--panneau);
+	border: 1px solid var(--trait);
+	border-radius: 14px;
+}
+.ebody img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.efeet {
+	margin-top: .6rem;
+	font: italic 400 .95rem/1.4 var(--lecture);
+	color: var(--texte-doux);
+	text-align: center;
+}
+center:has(> .ebody) { text-align: center; }
+
+/* ---------- Images dans le texte ---------- */
+
+img { max-width: 100%; }
+
+/* ---------- Publicité ---------- */
+
+foot {
+	display: block;
+	margin-top: 4rem;
+}
+.pub {
+	height: 10px;
+	margin: 0;
+	background: repeating-linear-gradient(-45deg, #e3262b 0 10px, #f4f4f4 10px 20px);
+	border-radius: 2px;
+	font-size: 0;
+	line-height: 0;
+}
+.pub br { display: none; }
+foot center {
+	display: block;
+	margin: .75rem 0;
+}
+foot center a { display: inline-block; background: none; }
+foot center a:hover { background: none; }
+foot center img {
+	display: block;
+	width: min(100%, 500px);
+	height: auto;
+	margin: 0 auto;
+	border-radius: 6px;
+}
+
+/* Marge utilitaire conservée */
+.marge { margin-left: 0; }
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 34rem) {
+	body { padding: 1.25rem 1rem 4rem; font-size: 1rem; }
+	p, li { font-size: 1rem; }
+	h1 { margin-top: 2.75rem; }
+	h2 + h2, div[style*="float"] ~ h2 { padding: .85rem 1rem; }
+	div[style*="float"] {
+		float: none !important;
+		margin: .25rem 0 1rem;
+	}
+	div[style*="float"] img { width: 200px; max-width: 70vw; }
+	th, td { padding: .6rem .7rem; font-size: .95rem; }
+	.actualité { padding: 1rem 1rem .25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* { transition: none !important; }
+}
