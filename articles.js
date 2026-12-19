@@ -766,6 +766,85 @@ AXL : Je connais sont projet de plus prêt on discute beaucoup sur le site, je s
 
 <p>VincentP : J'ai pas dis le contraire, ça reste sale...</p>  
 `
+},
+
+{
+  titre: "Débat : optimisation des variables booléennes",
+  auteur: "GlaceBrulante",
+  date: "14/09/2025",
+  cache: false,
+  texte: `GlaceBrulante : Je suis assis dans ma salle de cinéma privée à 70 millions de dollars. J'ai tout l'argent du monde, mais je n'ai jamais ressenti un tel vide. Quelqu'un veut débattre de l'optimisation des variables booléennes avec moi ?
+
+Kévlar_42 : Il est 4h du matin. Même les booléens dorment.
+
+GlaceBrulante : Un booléen ne dort pas. Il est vrai ou il est faux. C'est la seule chose honnête en informatique.
+
+Dinamite-Smashos : Alors techniquement, la question de l'optimisation dépend du langage. En C++, un bool occupe un octet entier alors qu'il n'a besoin que d'un bit, ce qui fait qu'on peut regrouper huit booléens dans un seul octet avec des masques binaires. En Python, c'est encore pire, parce que
+
+GlaceBrulante : Merci. Enfin quelqu'un qui pense avant d'écrire.
+
+Dinamite-Smashos : Je n'avais pas fini.
+
+GlaceBrulante : Je sais. C'est ce qui me plaît.
+
+Gabz_AU : Un booléen, c'est vrai ou faux. Pas besoin d'y passer la nuit.
+
+GlaceBrulante : Certains n'ont jamais compris qu'un détail peut tout changer. Ils en parlent comme d'un détail pour du détail.
+
+Pixel_Mamie : Toi, je crois que je te connais.
+
+GlaceBrulante : Personne ne me connaît. J'ai quinze salles de bain pour le prouver.`
+},
+
+{
+  titre: "J'ai codé mon premier jeu en 48h !!!",
+  auteur: "Kiks-Lover38",
+  date: "20/03/2026",
+  cache: false,
+  texte: `Kiks-Lover38 : Mon premier jeu est fini 🎉 Un jeu de foot où Mbappé affronte des zombies. 48 heures sans dormir, mais il marche !!!
+
+SingeMalvoyant : Bravo ! On peut le tester où ? J'adore les jeux faits à l'arrache, c'est souvent là qu'il y a le plus d'âme.
+
+GlaceBrulante : 48 heures de frappe. Combien d'heures de pensée ?
+
+Kiks-Lover38 : Euh... zéro ? J'ai juste foncé 😅
+
+GlaceBrulante : Alors ce n'est pas un jeu. Si le code n'est pas pensé pendant 400 heures avant d'être tapé, ce n'est que du vulgaire texte.
+
+SingeMalvoyant : Laisse-le, c'est son premier.
+
+Kiks-Lover38 : Attends... t'es pas le gars qui a sorti Nevele Amuzani ? Paraît qu'il a été codé en un week-end, lui aussi !
+
+GlaceBrulante : Ce week-end-là, j'y avais pensé pendant 400 heures. Sur un point-virgule.
+
+Kiks-Lover38 : J'ai pas compris mais ça a l'air triste 😢`
+},
+
+{
+  titre: "Chaudilier mérite-t-il son surnom de Goat ?",
+  auteur: "NeoTokyo_Drift",
+  date: "09/02/2035",
+  cache: false,
+  texte: `NeoTokyo_Drift : Record de ventes pour SkyMotors en 2034, et toute la presse l'appelle « le Goat ». Pour moi c'est mérité : la BreakPoint a changé ma vie de pilote.
+
+MetaCar227 : Les chiffres parlent pour lui. Une progression aussi régulière, je n'en ai jamais vu dans l'automobile.
+
+GlaceBrulante : Goat. Le mot français pour goat, c'est bouc.
+
+NeoTokyo_Drift : Ça veut dire « le plus grand de tous les temps », pas l'animal 😂
+
+GlaceBrulante : L'animal lui va mieux. Il est têtu, il ne recule devant rien, et il broute tout ce qui pousse autour de lui jusqu'à la racine.
+
+Minico_N-Fort : Tu le connais personnellement ?
+
+GlaceBrulante : J'étais dans sa promo, un an. Ça m'a suffi.
+
+Gabz_AU : Dans une promo, on ne choisit pas ses voisins de table.
+
+GlaceBrulante : Non. Mais on choisit de quitter la table.
+
+MetaCar227 : Ambiance...`
 }
+
 
 ];
