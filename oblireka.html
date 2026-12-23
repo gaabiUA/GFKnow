@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Bibliothèque Oblireka</title>
+<link rel="stylesheet" href="css/Oblireka.css"/>
+</head>
+<body>
+<header class="obl">
+	<h1><a href="oblireka.html">OBLIREKA</a></h1>
+	<p class="devise">Ce que le monde a oublié, nous l'avons gardé.</p>
+</header>
+
+<form class="obl-recherche" id="f" role="search">
+	<input type="search" id="q" placeholder="Cote, mot, date…" aria-label="Rechercher dans les archives"/>
+	<button>Consulter</button>
+</form>
+
+<main id="out" aria-live="polite"></main>
+
+<footer class="obl">Bibliothèque Oblireka · fonds déposés anonymement · aucun document n'est certifié</footer>
+
+<script src="archives.js"></script>
+<script src="archives_scellees.js"></script>
+<script src="js/coffre.js"></script>
+<script>
+const N = Coffre.N;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const FONDS = typeof OBL_FONDS !== 'undefined' ? OBL_FONDS : [];
+const PUB = (typeof OBL_DOCS !== 'undefined' ? OBL_DOCS : []).map(d => ({ ...d, scelle: false }));
+const SCEL = typeof COFFRE_OBL !== 'undefined' ? COFFRE_OBL : null;
+const OUV = {};
+const ETATS = { complet: 'complet', caviarde: 'caviardé', douteux: 'douteux', fragment: 'fragment' };
+const out = document.getElementById('out'), q = document.getElementById('q');
+
+/* Documents scellés déjà ouverts pendant la visite : on garde les clés, jamais le texte. */
+let K = []; try { K = JSON.parse(sessionStorage.oblk || '[]'); } catch (e) {}
+const save = () => { try { sessionStorage.oblk = JSON.stringify(K); } catch (e) {} };
+async function ouvrir(cle) {
+	if (!SCEL || !SCEL.entrees || !SCEL.entrees.length) return [];
+	const l = (await Coffre.ouvrir(cle, SCEL)).map(d => ({ ...d, scelle: true }));
+	l.forEach(d => OUV[d.cote] = d); return l;
+}
+const tous = () => [...PUB, ...Object.values(OUV)];
+const dt = d => { const m = (d.date || '').match(/(\d+)\/(\d+)\/(\d+)/); return m ? (+m[3]) * 10000 + (+m[2]) * 100 + (+m[1]) : (parseInt((d.date || '').match(/\d{4}/)) || 0) * 10000; };
+
+/* Texte d'un document : [[noir:N]] = N caractères caviardés (le texte caché n'est jamais dans le fichier). */
+function texte(t) {
+	return esc(t).replace(/\[\[noir:(\d+)\]\]/g, (m, n) => `<span class="noir" aria-label="passage caviardé">${'█'.repeat(+n)}</span>`);
+}
+const etat = d => d.scelle ? '<span class="etat scelle">scellé, ouvert</span>' : `<span class="etat ${esc(d.etat || 'complet')}">${ETATS[d.etat] || 'complet'}</span>`;
+function ligne(d) {
+	return `<tr><td class="cote"><a href="#doc=${encodeURIComponent(d.cote)}">${esc(d.cote)}</a></td><td>${esc(d.date || '')}</td><td>${esc(d.type || '')}</td><td>${esc(d.titre || '')}</td><td>${etat(d)}</td></tr>`;
+}
+function tableau(l) {
+	if (!l.length) return '<p class="vide">Aucun document.</p>';
+	return `<table class="liste"><thead><tr><th>Cote</th><th>Date</th><th>Type</th><th>Titre</th><th>État</th></tr></thead><tbody>${l.sort((a, b) => dt(a) - dt(b)).map(ligne).join('')}</tbody></table>`;
+}
+function fil(etapes) {
+	return '<nav class="fil">' + etapes.map(([nom, lien]) => lien ? `<a href="${lien}">${esc(nom)}</a>` : `<span>${esc(nom)}</span>`).join('<i>/</i>') + '</nav>';
+}
+function nbScelles(code) { return SCEL ? new Set(SCEL.entrees.filter(e => e.fonds === code).map(e => e.g)).size : 0; }
+
+function accueil() {
+	out.innerHTML = `<h2>Fonds</h2>` + (FONDS.length ? FONDS.map(f => {
+		const n = PUB.filter(d => d.fonds === f.code).length, s = nbScelles(f.code);
+		return `<a class="fonds" href="#fonds=${encodeURIComponent(f.code)}"><span class="code">${esc(f.code)}</span><span class="nom">${esc(f.nom)}</span><span class="meta">${esc(f.periode || '')} · ${n} document(s)${s ? ` · ${s} scellé(s)` : ''}</span></a>`;
+	}).join('') : '<p class="vide">Les fonds sont en cours de classement.</p>');
+}
+function fonds(code) {
+	const f = FONDS.find(x => x.code === code); if (!f) return accueil();
+	const l = tous().filter(d => d.fonds === code), s = nbScelles(code) - l.filter(d => d.scelle).length;
+	out.innerHTML = `${fil([['Fonds', '#'], [f.code]])}<h2><span class="code" style="font-family:var(--machine);color:var(--rouge)">${esc(f.code)}</span> ${esc(f.nom)}</h2>
+	<p>${esc(f.description || '')}</p><p class="aide">${esc(f.periode || '')}${s > 0 ? ` · ${s} document(s) encore scellé(s) dans ce fonds` : ''}</p>${tableau(l)}`;
+}
+function doc(cote) {
+	const d = tous().find(x => x.cote === cote); if (!d) return accueil();
+	const f = FONDS.find(x => x.code === d.fonds);
+	out.innerHTML = `${fil([['Fonds', '#'], [d.fonds, '#fonds=' + encodeURIComponent(d.fonds)], [d.cote]])}
+	<article class="doc">${d.tampon ? `<span class="tampon">${esc(d.tampon)}</span>` : ''}
+	<dl><dt>Cote</dt><dd class="cote-doc">${esc(d.cote)}</dd><dt>Date</dt><dd>${esc(d.date || 'inconnue')}</dd><dt>Type</dt><dd>${esc(d.type || '')}</dd>
+	<dt>Provenance</dt><dd>${esc(d.provenance || 'dépôt anonyme')}</dd><dt>État</dt><dd>${etat(d)}</dd></dl>
+	<div class="texte">${texte(d.texte || '')}</div>${d.note ? `<p class="note">Note de l'archiviste : ${esc(d.note)}</p>` : ''}</article>`;
+}
+async function chercher(s) {
+	const n = N(s); if (!n) return accueil();
+	const ouverts = await ouvrir(n);
+	if (ouverts.length && !K.includes(n)) { K.push(n); save(); }
+	const r = tous().filter(d => ouverts.some(o => o.cote === d.cote) || N([d.cote, d.date, d.type, d.titre, d.provenance, (d.texte || '').replace(/\[\[noir:\d+\]\]/g, ' ')].join(' ')).includes(n));
+	out.innerHTML = `${fil([['Fonds', '#'], ['Recherche']])}<h2>${r.length} document(s) pour « ${esc(s)} »</h2>${ouverts.length ? `<p class="aide">${ouverts.length} document(s) scellé(s) ouvert(s).</p>` : ''}${tableau(r)}`;
+}
+function route() {
+	const h = decodeURIComponent(location.hash.slice(1));
+	if (h.startsWith('fonds=')) fonds(h.slice(6)); else if (h.startsWith('doc=')) doc(h.slice(4)); else accueil();
+}
+document.getElementById('f').onsubmit = e => { e.preventDefault(); history.replaceState(null, '', location.pathname); chercher(q.value); };
+addEventListener('hashchange', route);
+Promise.all(K.map(ouvrir)).catch(() => {}).then(() => {
+	const p = new URLSearchParams(location.search).get('q');
+	if (p && !location.hash) { q.value = p; chercher(p); } else route();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+/* ==========================================================
+   Bibliothèque Oblireka : feuille de style.
+   Archive de nuit : papier sombre, encre claire, machine à écrire pour les documents.
+   ========================================================== */
+:root {
+	--papier: #17130f;
+	--papier-2: #1f1a14;
+	--fiche: #221c16;
+	--encre: #e6dac3;
+	--encre-douce: #a3927a;
+	--trait: #43382b;
+	--rouge: #d2604f;
+	--noir: #050403;
+	--titres: Georgia, "Times New Roman", serif;
+	--machine: "Courier New", Courier, monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--papier); }
+body { margin: 0 auto; max-width: 52rem; padding: 1.5rem 1.25rem 4rem; color: var(--encre); font: 16px/1.6 var(--titres); }
+a { color: var(--rouge); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--rouge); outline-offset: 2px; }
+
+header.obl { text-align: center; padding: 1rem 0 1.25rem; border-bottom: 3px double var(--trait); margin-bottom: 1.5rem; }
+header.obl h1 { margin: 0; font-size: 2rem; letter-spacing: .18em; font-weight: normal; }
+header.obl h1 a { color: inherit; text-decoration: none; }
+header.obl .devise { margin: .35rem 0 0; font-style: italic; color: var(--encre-douce); }
+
+form.obl-recherche { display: flex; gap: .5rem; margin: 0 0 .5rem; }
+form.obl-recherche input { flex: 1; min-width: 0; padding: .55rem .7rem; font: inherit; font-family: var(--machine); color: var(--encre); background: var(--fiche); border: 1px solid var(--trait); }
+form.obl-recherche button { padding: .55rem 1rem; font: inherit; color: var(--papier); background: var(--encre); border: 0; cursor: pointer; }
+.aide { font-size: .85rem; color: var(--encre-douce); margin: 0 0 1.5rem; }
+
+h2 { font-weight: normal; font-size: 1.35rem; border-bottom: 1px solid var(--trait); padding-bottom: .25rem; margin: 1.75rem 0 .75rem; }
+.vide { font-style: italic; color: var(--encre-douce); }
+
+.fonds { display: block; padding: .8rem 1rem; margin-bottom: .6rem; background: var(--fiche); border: 1px solid var(--trait); text-decoration: none; color: inherit; }
+.fonds:hover { border-color: var(--encre-douce); }
+.fonds .code { font-family: var(--machine); color: var(--rouge); margin-right: .5rem; }
+.fonds .nom { font-size: 1.1rem; }
+.fonds .meta { display: block; font-size: .85rem; color: var(--encre-douce); }
+
+table.liste { width: 100%; border-collapse: collapse; font-size: .92rem; }
+table.liste th, table.liste td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--trait); vertical-align: top; }
+table.liste th { font-weight: normal; color: var(--encre-douce); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+table.liste td.cote { font-family: var(--machine); white-space: nowrap; }
+
+.etat { display: inline-block; padding: 0 .4rem; font-size: .75rem; font-family: var(--machine); border: 1px solid currentColor; }
+.etat.complet { color: #8fb070; } .etat.caviarde { color: var(--encre); } .etat.douteux { color: #d9a441; } .etat.fragment { color: #a99ad0; } .etat.scelle { color: var(--rouge); }
+
+article.doc { position: relative; background: var(--fiche); border: 1px solid var(--trait); padding: 1.5rem 1.5rem 2rem; margin-top: 1rem; }
+article.doc dl { display: grid; grid-template-columns: max-content 1fr; gap: .15rem 1rem; margin: 0 0 1.25rem; font-size: .88rem; }
+article.doc dt { color: var(--encre-douce); }
+article.doc dd { margin: 0; }
+article.doc .cote-doc { font-family: var(--machine); color: var(--rouge); }
+article.doc .texte { font-family: var(--machine); font-size: .95rem; line-height: 1.7; white-space: pre-wrap; border-top: 1px dashed var(--trait); padding-top: 1rem; }
+article.doc .note { margin-top: 1.25rem; font-size: .85rem; font-style: italic; color: var(--encre-douce); border-left: 2px solid var(--trait); padding-left: .75rem; }
+.noir { background: var(--noir); color: var(--noir); outline: 1px solid #3a3027; user-select: none; letter-spacing: .05em; }
+.tampon { position: absolute; top: 1.1rem; right: 1.25rem; transform: rotate(-8deg); border: 2px solid var(--rouge); color: var(--rouge); padding: .1rem .6rem; font-family: var(--machine); font-size: .85rem; letter-spacing: .12em; opacity: .85; }
+nav.fil { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin: 1.8rem 0 1.4rem; font: .78rem var(--machine); letter-spacing: .14em; text-transform: uppercase; }
+nav.fil a { color: var(--encre-douce); text-decoration: none; padding: .25rem .6rem; border: 1px solid var(--trait); background: var(--papier-2); transition: color .15s, border-color .15s; }
+nav.fil a:hover { color: var(--rouge); border-color: var(--rouge); }
+nav.fil span { color: var(--rouge); }
+nav.fil i { font-style: normal; color: var(--trait); }
+footer.obl { margin-top: 3rem; text-align: center; font-size: .8rem; color: var(--encre-douce); }
