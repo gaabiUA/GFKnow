@@ -844,7 +844,26 @@ Gabz_AU : Dans une promo, on ne choisit pas ses voisins de table.
 GlaceBrulante : Non. Mais on choisit de quitter la table.
 
 MetaCar227 : Ambiance...`
-}
+},
 
+{
+  titre: "Quelqu'un a fouillé le fonds Berlin d'Oblireka ?",
+  auteur: "Pixel_Mamie",
+  date: "15/06/2036",
+  cache: false,
+  texte: `<p>Pixel_Mamie : Dans mes archives… non, pour une fois ce ne sont pas les miennes. La <a href="oblireka.html#fonds=BER">Bibliothèque Oblireka</a> a mis en ligne un fonds sur Berlin en 1977, l'année des pigeons. Lettres, factures, un registre de serre. C'est d'un ennui merveilleux.</p>
+
+<p>Kévlar_42 : Lisez la lettre <a href="oblireka.html#doc=OBL-1977-BER-0007">OBL-1977-BER-0007</a>. « C'est ███ qui est montée à bord. » Montée. Au féminin. Tous les livres parlent de Wierfitz.</p>
+
+<p>Adid_Asoriginal : Le Conseil de la Vérité a refusé de certifier ce site en février. N'importe qui peut y déposer n'importe quoi. Une faute d'accord, ce n'est pas une preuve.</p>
+
+<p>Pixel_Mamie : Ce n'est pas une faute, Adid. Dans le registre de février, il y a aussi un nom noirci, une saisonnière présentée par Wierfitz en personne.</p>
+
+<p>Kévlar_42 : Et la carte postale « Pizion vivant à Potsdam » ?</p>
+
+<p>Adid_Asoriginal : Regarde le code postal sur le tampon. Si ça, c'est de 1977, moi je suis né sous Bismarck.</p>
+
+<p>Fetigini9 : Il y a un rapport de police dans le fonds. Il n'apparaît dans aucune liste. OBL-1977-BER-0008. Cherchez la cote, pas le mot.</p>`
+},
 
 ];
